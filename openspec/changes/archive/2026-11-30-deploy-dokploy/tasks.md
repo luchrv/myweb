@@ -20,4 +20,4 @@
 
 - [x] `docker build` local sin errores; `docker run -p 8080:80` sirve las 3 páginas.
 - [x] `openspec validate deploy-dokploy` sin errores.
-- [ ] Configurar Dokploy (Application, source GitHub, Dockerfile, puerto 80, dominio `luchrv.dev`).
+- [x] Configurar Dokploy (Application, source GitHub, Dockerfile, puerto 80, dominio `luchrv.dev`).
