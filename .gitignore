@@ -1,0 +1,7 @@
+# Herramientas de IA / configuración local
+.atl/
+.claude/
+.opencode/
+
+# macOS
+.DS_Store

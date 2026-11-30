@@ -1,0 +1,8 @@
+.git
+.atl/
+.claude/
+.opencode/
+openspec/
+README.md
+Dockerfile
+.dockerignore
