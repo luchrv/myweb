@@ -118,7 +118,7 @@ function initFooterYear(): void {
 
 function initConsent(): void {
   const gaId = document.querySelector<HTMLMetaElement>('meta[name="ga-id"]')?.content;
-  const banner = document.getElementById('cookie-banner');
+  const banner = document.getElementById('er-privacy-panel-9c41');
   const settingsButton = document.getElementById('cookie-settings');
   if (!gaId || !banner) return;
 
