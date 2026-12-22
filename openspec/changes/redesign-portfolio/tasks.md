@@ -43,7 +43,7 @@
 - [x] 6.1 Actualizar `README.md` con comandos de desarrollo, build y notas de despliegue; verificación: los comandos documentados funcionan tal cual se describen
 - [x] 6.2 Limpiar los artefactos del sitio anterior (`index.html`, `assets/`) que ya no se usen y verificar build + preview completos; verificación: `npm run build` y `npm run preview` sirven todas las páginas sin enlaces rotos y sin archivos huérfanos en `dist/`
 - [x] 6.3 Verificar la validación OpenSpec del change; verificación: `openspec validate redesign-portfolio --strict` pasa sin errores
-- [ ] 6.4 Fusionar a `main` y verificar el despliegue en Dokploy; verificación: `https://luchrv.dev` responde 200 con canonical `luchrv.dev`, sin contenido ficticio, y las páginas legales accesibles
+- [x] 6.4 Fusionar a `main` y verificar el despliegue en Dokploy; verificación: `https://luchrv.dev` responde 200 con canonical `luchrv.dev`, sin contenido ficticio, y las páginas legales accesibles
 
 ## Workflow follow-up
 
