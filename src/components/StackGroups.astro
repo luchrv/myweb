@@ -1,30 +1,32 @@
 ---
-import { site } from '../data/site';
+import { profile } from '../config/profile';
+
+const { toolbox } = profile;
 ---
 
 <section id="stack" class="py-24" aria-labelledby="stack-title">
   <div class="mx-auto max-w-6xl px-6">
     <div class="mb-14">
-      <p class="reveal mb-3 text-xs font-medium uppercase tracking-widest text-accent">Toolbox</p>
+      <p class="reveal mb-3 text-xs font-medium uppercase tracking-widest text-accent">{toolbox.eyebrow}</p>
       <h2 id="stack-title" class="reveal d1 font-display text-4xl font-bold text-zinc-900 dark:text-white md:text-5xl">
-        Tech stack
+        {toolbox.heading}
       </h2>
     </div>
 
     <div class="grid gap-8 md:grid-cols-2">
       {
-        site.stack.map((group, index) => (
+        toolbox.groups.map((group, index) => (
           <div class:list={['reveal', `d${(index % 4) + 1}`]}>
             <h3 class="mb-4 text-xs font-medium uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
-              {group.category}
+              {group.name}
             </h3>
-            <div class="flex flex-wrap gap-2" role="list" aria-label={group.category}>
-              {group.items.map((item) => (
+            <div class="flex flex-wrap gap-2" role="list" aria-label={group.name}>
+              {group.tools.map((tool) => (
                 <span
                   role="listitem"
                   class="stag rounded-full border border-zinc-200 bg-white px-3.5 py-1.5 text-sm text-zinc-700 hover:border-accent dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
                 >
-                  {item}
+                  {tool}
                 </span>
               ))}
             </div>

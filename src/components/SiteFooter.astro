@@ -1,12 +1,14 @@
 ---
-import { site } from '../data/site';
+import { profile } from '../config/profile';
+
+const buildYear = new Date().getFullYear();
 ---
 
 <footer class="border-t border-zinc-100 dark:border-zinc-900">
   <div class="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-8 sm:flex-row sm:items-center sm:justify-between">
     <div class="space-y-1 text-center sm:text-left">
       <p class="text-sm text-zinc-500 dark:text-zinc-400">
-        © <span id="year">{new Date().getFullYear()}</span> {site.name}. All rights reserved.
+        © <span id="year">{buildYear}</span> {profile.person.name}. All rights reserved.
       </p>
       <p class="text-xs text-zinc-500 dark:text-zinc-400">
         Developed by
@@ -21,8 +23,8 @@ import { site } from '../data/site';
         <a href="/police_privacy.html" class="transition-colors hover:text-accent">Privacy Policy</a>
         <a href="/police_cookies.html" class="transition-colors hover:text-accent">Cookie Policy</a>
         {
-          site.analytics.enabled && (
-            <button id="cookie-settings" type="button" class="transition-colors hover:text-accent underline underline-offset-2">
+          profile.analytics.enabled && (
+            <button id="cookie-settings" type="button" class="underline underline-offset-2 transition-colors hover:text-accent">
               Cookie settings
             </button>
           )
@@ -30,9 +32,9 @@ import { site } from '../data/site';
       </nav>
       <p class="text-xs text-zinc-500 dark:text-zinc-400">
         Built with
-        <a href="https://tailwindcss.com" rel="noopener noreferrer" target="_blank" class="transition-colors hover:text-accent">Tailwind CSS</a>
+        <a href="https://tailwindcss.com" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-accent">Tailwind CSS</a>
         &amp;
-        <a href="https://astro.build" rel="noopener noreferrer" target="_blank" class="transition-colors hover:text-accent">Astro</a>
+        <a href="https://astro.build" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-accent">Astro</a>
       </p>
     </div>
   </div>

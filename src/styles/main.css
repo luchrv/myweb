@@ -10,7 +10,7 @@
   --color-brand-hover: #9a3412;
 }
 
-/* Lighter accent for dark surfaces; solid buttons keep --color-brand with white text */
+/* The lighter orange is used for accent text on dark surfaces. */
 .dark,
 .on-dark {
   --color-accent: #ff8f5c;
@@ -44,7 +44,7 @@
 }
 
 @layer components {
-  /* Scroll reveal: visible by default, enhanced only when JS runs */
+  /* Progressive enhancement: content stays visible without JavaScript. */
   .js .reveal {
     opacity: 0;
     transform: translateY(26px);
@@ -72,7 +72,6 @@
     transition-delay: 0.32s;
   }
 
-  /* Nav underline animation */
   .nl {
     position: relative;
   }
@@ -80,8 +79,7 @@
   .nl::after {
     content: "";
     position: absolute;
-    bottom: -2px;
-    left: 0;
+    inset: auto auto -2px 0;
     width: 0;
     height: 1.5px;
     background: currentColor;
@@ -102,7 +100,6 @@
     color: #fff;
   }
 
-  /* Shimmer button */
   .shimmer {
     position: relative;
     overflow: hidden;

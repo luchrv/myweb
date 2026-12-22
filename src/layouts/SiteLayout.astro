@@ -1,0 +1,92 @@
+---
+import '@fontsource/pt-sans/latin-400.css';
+import '@fontsource/pt-sans/latin-700.css';
+import '@fontsource/pt-sans/latin-400-italic.css';
+import '@fontsource/dm-sans/latin-300.css';
+import '@fontsource/dm-sans/latin-400.css';
+import '@fontsource/dm-sans/latin-500.css';
+import '../styles/main.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import ConsentBanner from '../components/ConsentBanner.astro';
+import { profile } from '../config/profile';
+
+interface Props {
+  title?: string;
+  description?: string;
+  jsonLd?: Record<string, unknown>;
+  hasProjects?: boolean;
+}
+
+const {
+  title = profile.seo.title,
+  description = profile.seo.description,
+  jsonLd,
+  hasProjects = false,
+} = Astro.props;
+
+const pathname = Astro.url.pathname.replace(/\/index\.html$/, '/');
+const canonical = new URL(pathname, Astro.site ?? profile.origin).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={profile.person.name} />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={profile.person.name} />
+    <meta property="og:locale" content={profile.seo.locale} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={profile.seo.image} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={profile.seo.image} />
+
+    {profile.analytics.enabled && <meta name="ga-id" content={profile.analytics.measurementId} />}
+
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var useDark = saved ? saved === 'dark' : prefersDark;
+          if (useDark) document.documentElement.classList.add('dark');
+        } catch (error) {}
+      })();
+    </script>
+
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body class="bg-white text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-brand focus:px-5 focus:py-2.5 focus:text-sm focus:font-medium focus:text-white"
+    >
+      Skip to main content
+    </a>
+
+    <SiteHeader hasProjects={hasProjects} />
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <SiteFooter />
+    <ConsentBanner />
+
+    <script>
+      import '../scripts/interactions';
+    </script>
+  </body>
+</html>

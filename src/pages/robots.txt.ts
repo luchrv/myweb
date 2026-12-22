@@ -1,15 +1,14 @@
 import type { APIRoute } from 'astro';
 
-const getRobotsTxt = (sitemapURL: URL) => `User-agent: *
+export const GET: APIRoute = ({ site }) => {
+  const origin = site ?? new URL('https://luchrv.dev');
+  const sitemap = new URL('sitemap-index.xml', origin);
+  const body = `User-agent: *
 Allow: /
 
-Sitemap: ${sitemapURL.href}
+Sitemap: ${sitemap.href}
 `;
-
-export const GET: APIRoute = ({ site }) => {
-  const base = site ?? new URL('https://luchrv.dev');
-  const sitemapURL = new URL('sitemap-index.xml', base);
-  return new Response(getRobotsTxt(sitemapURL), {
+  return new Response(body, {
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
   });
 };

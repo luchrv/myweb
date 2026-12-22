@@ -1,26 +1,28 @@
 ---
-import { site } from '../data/site';
+import { profile } from '../config/profile';
+
+const { capabilities } = profile;
 ---
 
 <section id="expertise" class="bg-zinc-50 py-24 dark:bg-zinc-900/40" aria-labelledby="expertise-title">
   <div class="mx-auto max-w-6xl px-6">
     <div class="mb-14">
-      <p class="reveal mb-3 text-xs font-medium uppercase tracking-widest text-accent">What I do</p>
+      <p class="reveal mb-3 text-xs font-medium uppercase tracking-widest text-accent">{capabilities.eyebrow}</p>
       <h2 id="expertise-title" class="reveal d1 font-display text-4xl font-bold text-zinc-900 dark:text-white md:text-5xl">
-        Expertise
+        {capabilities.heading}
       </h2>
     </div>
 
     <div class="grid gap-6 md:grid-cols-3">
       {
-        site.expertise.map((area, index) => {
-          const dark = index === 1;
+        capabilities.items.map((item, index) => {
+          const featured = index === 1;
           return (
             <article
               class:list={[
                 'reveal card-h group rounded-2xl border p-8 hover:border-accent',
                 `d${index + 1}`,
-                dark
+                featured
                   ? 'on-dark border-zinc-800 bg-zinc-900 dark:bg-zinc-800'
                   : 'border-zinc-100 bg-white dark:border-zinc-800 dark:bg-zinc-900',
               ]}
@@ -28,30 +30,30 @@ import { site } from '../data/site';
               <div
                 class:list={[
                   'mb-6 flex h-12 w-12 items-center justify-center rounded-xl transition-colors group-hover:bg-accent/10',
-                  dark ? 'bg-zinc-800 dark:bg-zinc-700' : 'bg-orange-50 dark:bg-zinc-800',
+                  featured ? 'bg-zinc-800 dark:bg-zinc-700' : 'bg-orange-50 dark:bg-zinc-800',
                 ]}
               >
-                {area.icon === 'code' && (
+                {item.icon === 'code' && (
                   <svg class="h-6 w-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
                   </svg>
                 )}
-                {area.icon === 'cloud' && (
+                {item.icon === 'cloud' && (
                   <svg class="h-6 w-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
                   </svg>
                 )}
-                {area.icon === 'automation' && (
+                {item.icon === 'automation' && (
                   <svg class="h-6 w-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
                   </svg>
                 )}
               </div>
-              <h3 class:list={['mb-3 font-display text-xl font-bold', dark ? 'text-white' : 'text-zinc-900 dark:text-white']}>
-                {area.title}
+              <h3 class:list={['mb-3 font-display text-xl font-bold', featured ? 'text-white' : 'text-zinc-900 dark:text-white']}>
+                {item.title}
               </h3>
-              <p class:list={['text-sm leading-relaxed', dark ? 'text-zinc-400' : 'text-zinc-500 dark:text-zinc-400']}>
-                {area.description}
+              <p class:list={['text-sm leading-relaxed', featured ? 'text-zinc-400' : 'text-zinc-500 dark:text-zinc-400']}>
+                {item.description}
               </p>
             </article>
           );

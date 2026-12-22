@@ -6,7 +6,7 @@
 # macOS
 .DS_Store
 
-# Build / dependencies
+# Dependencias y build
 node_modules/
 dist/
 .astro/

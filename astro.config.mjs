@@ -1,6 +1,6 @@
-import { defineConfig } from 'astro/config';
-import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
+import sitemap from '@astrojs/sitemap';
+import { defineConfig } from 'astro/config';
 
 export default defineConfig({
   site: 'https://luchrv.dev',
@@ -9,11 +9,11 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      serialize(item) {
-        if (item.url !== 'https://luchrv.dev/' && !item.url.endsWith('/') && !item.url.endsWith('.html')) {
-          item.url = `${item.url}.html`;
+      serialize(page) {
+        if (page.url !== 'https://luchrv.dev/' && !page.url.endsWith('/') && !page.url.endsWith('.html')) {
+          page.url = `${page.url}.html`;
         }
-        return item;
+        return page;
       },
     }),
   ],

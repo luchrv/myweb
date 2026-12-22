@@ -1,7 +1,9 @@
 ---
 import { Image } from 'astro:assets';
 import avatar from '../assets/avatar.jpg';
-import { site } from '../data/site';
+import { profile } from '../config/profile';
+
+const { hero } = profile;
 ---
 
 <section id="hero" class="relative flex min-h-screen items-center overflow-hidden pt-16" aria-labelledby="hero-title">
@@ -11,40 +13,49 @@ import { site } from '../data/site';
   <div class="relative z-10 mx-auto w-full max-w-6xl px-6 py-24">
     <div class="grid items-center gap-12 md:grid-cols-2">
       <div>
-        <p class="reveal mb-4 text-sm font-medium uppercase tracking-widest text-accent">{site.hero.eyebrow}</p>
+        <p class="reveal mb-4 text-sm font-medium uppercase tracking-widest text-accent">{hero.availability}</p>
         <h1
           id="hero-title"
           class="reveal d1 mb-6 font-display text-4xl font-bold leading-[1.05] tracking-tight text-zinc-900 dark:text-white sm:text-5xl md:text-6xl lg:text-7xl"
         >
-          {site.hero.titleBefore}<span class="text-accent">{site.hero.titleAccent}</span>{site.hero.titleAfter}
+          {hero.titleStart}<span class="text-accent">{hero.titleAccent}</span>{hero.titleEnd}
         </h1>
         <p class="reveal d2 mb-10 max-w-md text-lg font-light leading-relaxed text-zinc-500 dark:text-zinc-400 md:text-xl">
-          <strong class="font-medium text-zinc-700 dark:text-zinc-300">{site.hero.subtitleBefore}</strong>{site.hero.subtitle}
+          <strong class="font-medium text-zinc-700 dark:text-zinc-300">{hero.roleLead}</strong>{hero.summary}
         </p>
+
         <div class="reveal d3 flex flex-wrap gap-4">
-          <a
-            href={site.hero.primaryCta.href}
-            class="shimmer inline-flex items-center gap-2 rounded-full bg-zinc-900 px-7 py-3.5 text-sm font-medium text-white transition-colors hover:bg-zinc-700 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200"
-          >
-            {site.hero.primaryCta.label}
-            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-            </svg>
-          </a>
-          <a
-            href={site.hero.secondaryCta.href}
-            class="inline-flex items-center gap-2 rounded-full border border-zinc-300 px-7 py-3.5 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-900"
-          >
-            {site.hero.secondaryCta.label}
-          </a>
+          {
+            hero.actions.map((action) =>
+              action.style === 'solid' ? (
+                <a
+                  href={action.anchor}
+                  class="shimmer inline-flex items-center gap-2 rounded-full bg-zinc-900 px-7 py-3.5 text-sm font-medium text-white transition-colors hover:bg-zinc-700 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200"
+                >
+                  {action.label}
+                  <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </a>
+              ) : (
+                <a
+                  href={action.anchor}
+                  class="inline-flex items-center gap-2 rounded-full border border-zinc-300 px-7 py-3.5 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-900"
+                >
+                  {action.label}
+                </a>
+              ),
+            )
+          }
         </div>
+
         <dl class="reveal d4 mt-14 flex flex-wrap gap-8 border-t border-zinc-100 pt-8 dark:border-zinc-900">
           {
-            site.hero.stats.map((stat) => (
+            hero.facts.map((fact) => (
               <div>
-                <dt class="sr-only">{stat.label}</dt>
-                <dd class="font-display text-2xl font-bold text-zinc-900 dark:text-white md:text-3xl">{stat.value}</dd>
-                <dd class="mt-1 text-xs text-zinc-500 dark:text-zinc-400">{stat.label}</dd>
+                <dt class="sr-only">{fact.label}</dt>
+                <dd class="font-display text-2xl font-bold text-zinc-900 dark:text-white md:text-3xl">{fact.value}</dd>
+                <dd class="mt-1 text-xs text-zinc-500 dark:text-zinc-400">{fact.label}</dd>
               </div>
             ))
           }
@@ -65,7 +76,7 @@ import { site } from '../data/site';
             />
           </div>
           <div class="absolute -bottom-4 -left-4 rounded-2xl bg-brand px-4 py-2.5 font-display text-sm font-bold text-white shadow-lg">
-            Based in {site.location}
+            {hero.badge}
           </div>
         </div>
       </div>
