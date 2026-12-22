@@ -1,0 +1,65 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  projects: CollectionEntry<'projects'>[];
+}
+
+const { projects } = Astro.props;
+---
+
+{
+  projects.length > 0 && (
+    <section id="work" class="py-24" aria-labelledby="work-title">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="mb-14">
+          <p class="reveal mb-3 text-xs font-medium uppercase tracking-widest text-accent">Portfolio</p>
+          <h2 id="work-title" class="reveal d1 font-display text-4xl font-bold text-zinc-900 dark:text-white md:text-5xl">
+            Selected work
+          </h2>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-2">
+          {projects.map((project, index) => (
+            <article
+              class:list={[
+                'reveal card-h flex flex-col rounded-2xl border border-zinc-100 bg-white p-8 hover:border-accent dark:border-zinc-800 dark:bg-zinc-900',
+                `d${(index % 4) + 1}`,
+              ]}
+            >
+              <h3 class="mb-2 font-display text-xl font-bold text-zinc-900 dark:text-white">{project.data.title}</h3>
+              <p class="mb-4 text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">{project.data.summary}</p>
+              <dl class="mb-5 space-y-2 text-sm">
+                <div>
+                  <dt class="font-medium text-zinc-900 dark:text-white">Problem</dt>
+                  <dd class="text-zinc-500 dark:text-zinc-400">{project.data.problem}</dd>
+                </div>
+                <div>
+                  <dt class="font-medium text-zinc-900 dark:text-white">Solution</dt>
+                  <dd class="text-zinc-500 dark:text-zinc-400">{project.data.solution}</dd>
+                </div>
+              </dl>
+              <div class="mb-5 flex flex-wrap gap-2" role="list" aria-label="Technologies">
+                {project.data.technologies.map((tech) => (
+                  <span role="listitem" class="stag rounded-full border border-zinc-200 px-3 py-1 text-xs text-zinc-700 hover:border-accent dark:border-zinc-700 dark:text-zinc-300">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+              {project.data.url && (
+                <a
+                  href={project.data.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="nl mt-auto inline-flex items-center gap-1.5 self-start text-sm font-medium text-zinc-900 dark:text-white"
+                >
+                  View project →
+                </a>
+              )}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

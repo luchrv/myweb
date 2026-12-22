@@ -1,8 +1,13 @@
+node_modules
+dist
+.astro
 .git
-.atl/
-.claude/
-.opencode/
-openspec/
+.gitignore
+.atl
+.claude
+.opencode
+openspec
+.DS_Store
 README.md
 Dockerfile
 .dockerignore

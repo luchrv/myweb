@@ -1,0 +1,43 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Expertise from '../components/Expertise.astro';
+import Stack from '../components/Stack.astro';
+import Work from '../components/Work.astro';
+import About from '../components/About.astro';
+import Contact from '../components/Contact.astro';
+import { site } from '../data/site';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title),
+);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  jobTitle: site.role,
+  url: site.url,
+  sameAs: [site.contact.github, site.contact.linkedin],
+  knowsAbout: [
+    'Software Architecture',
+    'Full Stack Development',
+    'Cloud Architecture',
+    'Kubernetes',
+    'Go',
+    'NestJS',
+    'TypeScript',
+    'Automation',
+  ],
+};
+---
+
+<BaseLayout jsonLd={jsonLd} showWork={projects.length > 0}>
+  <Hero />
+  <Expertise />
+  <Stack />
+  <Work projects={projects} />
+  <About />
+  <Contact />
+</BaseLayout>
