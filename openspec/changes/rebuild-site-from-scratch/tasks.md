@@ -34,7 +34,7 @@
 
 - [x] 6.1 Ejecutar la batería completa de verificación local contra `astro preview` y comparar con la línea base; verificación: todos los checks de contenido, SEO, consentimiento, tema, menú, accesibilidad y Docker pasan y no hay diferencias visibles respecto a la línea base
 - [ ] 6.2 Validar las specs principales y el change; verificación: `openspec validate --specs --strict` y `openspec validate rebuild-site-from-scratch --strict` pasan sin errores
-- [ ] 6.3 Hacer commit y push a `main`, esperar el deploy de Dokploy y verificar producción en `https://luchrv.dev`; verificación: el deployment queda `done`, la home y legales responden 200 con canonical `luchrv.dev`, el avatar/OG nuevos se sirven y las comprobaciones de consentimiento y axe pasan en producción
+- [x] 6.3 Hacer commit y push a `main`, esperar el deploy de Dokploy y verificar producción en `https://luchrv.dev`; verificación: el deployment queda `done`, la home y legales responden 200 con canonical `luchrv.dev`, el avatar/OG nuevos se sirven y las comprobaciones de consentimiento y axe pasan en producción
 
 ## Workflow follow-up
 
